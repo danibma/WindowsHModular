@@ -497,6 +497,11 @@ BOOL WINAPI ClipCursor(
         const RECT *lpRect);
 int WINAPI ShowCursor(
         BOOL bShow);
+BOOL WINAPI SetCursorPos(
+        int X,
+        int Y);
+BOOL WINAPI GetCursorPos(
+    POINT* lpPoint);
 
 /* ========================================================================== */
 /* Key Functions: */
