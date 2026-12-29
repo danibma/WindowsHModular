@@ -18,6 +18,10 @@
 extern "C" {
 #endif
 
+#if(_WIN32_WINNT >= 0x0600)
+    #define USER_DEFAULT_SCREEN_DPI 96
+#endif
+
 /* MessageBox customizations: */
 #define MB_ABORTRETRYIGNORE         0x00000002L
 #define MB_CANCELTRYCONTINUE        0x00000006L
@@ -159,6 +163,20 @@ extern "C" {
 #define WA_CLICKACTIVE              2
 
 #define SC_KEYMENU                  0xF100
+
+/* SetWindowPos Flags: */
+#define SWP_NONE            0x0000
+#define SWP_NOSIZE          0x0001
+#define SWP_NOMOVE          0x0002
+#define SWP_NOZORDER        0x0004
+#define SWP_NOREDRAW        0x0008
+#define SWP_NOACTIVATE      0x0010
+#define SWP_FRAMECHANGED    0x0020  /* The frame changed: send WM_NCCALCSIZE */
+#define SWP_SHOWWINDOW      0x0040
+#define SWP_HIDEWINDOW      0x0080
+#define SWP_NOCOPYBITS      0x0100
+#define SWP_NOOWNERZORDER   0x0200  /* Don't do owner Z ordering */
+#define SWP_NOSENDCHANGING  0x0400  /* Don't send WM_WINDOWPOSCHANGING */
 
 /* Events: */
 #define EVENT_ALL_ACCESS            0x1F0003
@@ -306,6 +324,28 @@ typedef struct tagWNDCLASSEXW {
     HICON       hIconSm;
 } WNDCLASSEXW, *PWNDCLASSEXW, *NPWNDCLASSEXW, *LPWNDCLASSEXW;
 
+/* DPI: */
+#define _DPI_AWARENESS_CONTEXTS_
+
+DECLARE_HANDLE(DPI_AWARENESS_CONTEXT);
+#define DPI_AWARENESS_CONTEXT_UNAWARE               ((DPI_AWARENESS_CONTEXT)-1)
+#define DPI_AWARENESS_CONTEXT_SYSTEM_AWARE          ((DPI_AWARENESS_CONTEXT)-2)
+#define DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE     ((DPI_AWARENESS_CONTEXT)-3)
+#define DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2  ((DPI_AWARENESS_CONTEXT)-4)
+#define DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED     ((DPI_AWARENESS_CONTEXT)-5)
+
+typedef enum DPI_AWARENESS {
+    DPI_AWARENESS_INVALID = -1,
+    DPI_AWARENESS_UNAWARE = 0,
+    DPI_AWARENESS_SYSTEM_AWARE = 1,
+    DPI_AWARENESS_PER_MONITOR_AWARE = 2
+} DPI_AWARENESS;
+typedef enum DPI_HOSTING_BEHAVIOR {
+    DPI_HOSTING_BEHAVIOR_INVALID = -1,
+    DPI_HOSTING_BEHAVIOR_DEFAULT = 0,
+    DPI_HOSTING_BEHAVIOR_MIXED = 1
+} DPI_HOSTING_BEHAVIOR;
+
 /* Messages: */
 typedef struct tagPOINT {
   LONG x;
@@ -440,6 +480,13 @@ LONG_PTR WINAPI SetWindowLongPtrW(
         HWND hWnd,
         int nIndex,
         LONG_PTR dwNewLong);
+
+#if(_WIN32_WINNT >= 0x0605)
+BOOL WINAPI SetProcessDpiAwarenessContext(
+        HANDLE value);
+UINT WINAPI GetDpiForWindow(
+        HWND hwnd);
+#endif
 
 /* ========================================================================== */
 /* Message Queue: */
